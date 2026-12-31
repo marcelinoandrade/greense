@@ -21,7 +21,7 @@
 ## 📖 Sobre o Projeto
 
 
-O **greenSe** é uma solução completa de **agricultura de precisão** para cultivos protegidos, integrando sensores IoT, automação e inteligência artificial. Desenvolvido para estufas e sistemas hidropônicos, otimiza o uso de água, nutrientes e energia através de monitoramento em tempo real e análises preditivas.
+O **GreenSe** é uma solução em desenvolvimento de **agricultura de precisão** para cultivos protegidos, integrando hardware aberto, sensores IoT, termografia e inteligência artificial. Desenvolvido para estufas e sistemas hidropônicos, visa otimizar o uso de água, nutrientes e energia por meio de monitoramento contínuo e análises técnicas automatizadas.
 
 ### ✨ Destaques
 
@@ -29,26 +29,26 @@ O **greenSe** é uma solução completa de **agricultura de precisão** para cul
 
 | 🌡️ Monitoramento | 🤖 Inteligência Artificial | 📊 Análise Térmica | 🔒 Segurança |
 |:---:|:---:|:---:|:---:|
-| Tempo real 24/7 | IA Eng. GePeTo (GPT-4o) | Câmera MLX90640 | MQTT/TLS/WSS |
-| Múltiplos sensores | Relatórios automáticos | Detecção precoce | Comunicação criptografada |
+| Tempo real 24/7 | IA Eng. GePeTo (GPT-4o) | Sensor MLX90640 | MQTT/TLS/WSS |
+| Múltiplos sensores | Relatórios automáticos | Matrizes 24×32 px | Comunicação criptografada |
 
 </div>
 
 ---
 
-## 🌟 Funcionalidades Principais
+## 🌟 Funcionalidades
 
-### 📡 Monitoramento Inteligente
-- ⚡ **Tempo real** de parâmetros ambientais (temperatura, umidade, CO₂, luminosidade)
-- 💧 **Hidroponia avançada** com pH e condutividade elétrica (EC)
-- 🌡️ **Análise térmica** via câmera MLX90640 (24×32px) para detecção precoce de estresse hídrico e doenças
-- 📷 **Monitoramento visual** com ESP32-CAM para acompanhamento do crescimento
-- 🤖 **Detecção por IA** com modelos YOLOv11 para identificação de pragas, doenças e objetos em campo aberto
+### ✅ Funcionalidades Implementadas no Repositório
+- ⚡ **Telemetria ambiental e de solo (`N01` e `N02`):** leitura contínua de temperatura e umidade do ar (DHT11/DHT22), temperatura do solo/reservatório (DS18B20), luminosidade (HW-072), umidade do solo (HD-38) e sensores de nível por boia (`N02`), publicados via MQTT sobre WSS/TLS.
+- 🧩 **Hardware aberto de bancada e campo:** placa de circuito impresso projetada em KiCad (`client/N01_Estufa_Germinar/PlacaMiniEstufa/`) e suporte mecânico para impressão 3D (`base3D.stl`) compartilhados pelos nós `N01` e `N02`.
+- 📷 **Monitoramento visual (`N03`):** captura óptica periódica com ESP32-CAM (OV2640), envio via HTTPS POST e backup em cartão SD.
+- 🌡️ **Aquisição termográfica e visual (`N04`):** leitura de matrizes térmicas 24×32 px pelo sensor termográfico **MLX90640** e captura visual (OV2640) em ESP32-S3 WROOM (N16R8), com registro incremental em CSV e scripts de visualização em Python.
+- 💾 **Backend de telemetria (`server/N01_RASP4_LAB`):** ingestão MQTT e API REST (Flask) em Raspberry Pi 4, inserção manual autenticada de pH e EC (`POST /insere`), armazenamento temporal em InfluxDB, dashboards HTML e geração de relatórios agronômicos via IA (Eng. GePeTo / GPT-4o).
 
-### ⚙️ Automação e Controle
-- 🔄 **Controle automatizado** de irrigação, iluminação e sistemas de ventilação
-- 💾 **Armazenamento histórico** com InfluxDB para análise temporal
-- 📈 **Dashboards interativos** com Grafana para visualização de dados
+### 🧭 Funcionalidades em Desenvolvimento / Roadmap
+- 🧪 **Sensores embarcados adicionais:** integração em hardware de medições contínuas de CO₂, pH e condutividade elétrica (EC) nos nós IoT (campos já reservados no payload MQTT).
+- ⚙️ **Automação de atuadores:** controle automatizado em malha fechada de irrigação, iluminação e ventilação (atualmente `client/greense/src/atuadores.c` implementa sinalização de status via LED RGB WS2812).
+- 🔮 **Visão computacional e modelos preditivos:** detecção automatizada de pragas e doenças por visão computacional e modelos preditivos para apoio à decisão.
 
 ### 🤖 Inteligência Artificial
 
@@ -56,11 +56,11 @@ O **greenSe** é uma solução completa de **agricultura de precisão** para cul
   <img src="gepeto.png" alt="Eng. Gepeto" width="120">
 </div>
 
-A **IA Eng. GePeTo** (baseada em GPT-4o) atua como consultor agrícola virtual:
+A **IA Eng. GePeTo** (baseada em GPT-4o, implementada em `server/N01_RASP4_LAB/server01IA.py`) atua como consultor agrícola virtual:
 
-- 📝 **Relatórios automáticos** com interpretação técnica dos dados
+- 📝 **Relatórios automáticos** com interpretação técnica dos dados coletados no InfluxDB
 - 🧠 **Análises inteligentes** em linguagem prática e acessível
-- 💡 **Recomendações personalizadas** para otimização de irrigação, clima e nutrição
+- 💡 **Recomendações personalizadas** para acompanhamento de clima, reservatório e solução nutritiva
 - 🔮 **Modelos preditivos** para previsão de necessidades (em desenvolvimento)
 
 ---
@@ -69,20 +69,20 @@ A **IA Eng. GePeTo** (baseada em GPT-4o) atua como consultor agrícola virtual:
 
 ### 🔌 Cliente (Hardware IoT)
 
-Soluções modulares baseadas em **ESP32** para diferentes necessidades:
+Soluções modulares baseadas em microcontroladores **ESP32** e sensores dedicados para diferentes etapas do cultivo:
 
 <div align="center">
 
-| Solução | 📋 Descrição | 🔧 Tecnologia |
-|:--------|:-------------|:--------------|
-| **N01** | Germinação - Clima, solo e luz | ESP-IDF (C) + ESP32-C6 Zero + DHT11, DS18B20, HW-072, HD-38 |
-| **N02** | Maturação - Clima interno e externo, solo, luz e boias | ESP-IDF (C) + ESP32-S3 Zero na Placa Mini Estufa + DHT11, DHT22, DS18B20, HW-072, HD-38 |
-| **N03** | Câmera Visual - Captura óptica | ESP-IDF (C) + ESP32-CAM + OV2640 |
-| **N04** | Câmera Térmica - Visão completa visual e térmica | ESP-IDF (C) + ESP32-S3 WROOM + MLX90640 |
+| Solução | 📋 Descrição | 🔧 Hardware e Firmware |
+|:--------|:-------------|:-----------------------|
+| **N01** | Germinação — Clima, solo e luz | ESP-IDF (C) · Microcontrolador ESP32-C6 Zero na Placa Mini Estufa (KiCad + base 3D) · Sensores DHT11, DS18B20, HW-072, HD-38 |
+| **N02** | Maturação — Clima interno e externo, solo, luz e boias | ESP-IDF (C) · Microcontrolador ESP32-S3 Zero na Placa Mini Estufa (KiCad + base 3D) · Sensores DHT11, DHT22, DS18B20, HW-072, HD-38 e boias |
+| **N03** | Câmera Visual — Captura óptica | ESP-IDF (C) · ESP32-CAM · Sensor de imagem OV2640 |
+| **N04** | Câmera Térmica — Aquisição visual e termográfica | ESP-IDF (C) · Microcontrolador ESP32-S3 WROOM · Sensor termográfico MLX90640 e câmera OV2640 |
 
 </div>
 
-**🌐 Comunicação**: MQTT/TLS, HTTP POST, USB (transferência local)
+**🌐 Comunicação**: MQTT/TLS (WSS), HTTP/HTTPS POST, armazenamento local em cartão SD
 
 ### 🖥️ Servidor (Backend)
 
@@ -90,9 +90,9 @@ Sistema central em **Python** rodando em **Raspberry Pi 4**:
 
 | Módulo | Funcionalidade |
 |:-------|:---------------|
-| **server01Full.py** | 🔌 Broker MQTT • 🚀 API REST (Flask) • 💾 InfluxDB • 🌡️ Processamento térmico |
-| **server01IA.py** | 🤖 Serviço IA (Eng. GePeTo) • 📊 Análise de dados • 📝 Geração de relatórios |
-| **serverTermica.py** | 🌡️ Processamento dedicado de imagens térmicas • 📈 Estatísticas |
+| **server01Full.py** | 🔌 Ingestão MQTT • 🚀 API REST (Flask) • 💾 InfluxDB • 🌡️ Registro incremental de matrizes térmicas em CSV |
+| **server01IA.py** | 🤖 Serviço IA (Eng. GePeTo) • 📊 Consulta ao InfluxDB • 📝 Geração e gravação de laudos agronômicos |
+| **serverTermica.py** | 🌡️ Variante simplificada focada no recebimento de dados do sensor termográfico |
 
 **🛠️ Stack Tecnológico**: Python 3.x • Flask • InfluxDB • MQTT (paho-mqtt) • OpenAI GPT-4o • NumPy
 
@@ -108,14 +108,17 @@ Sistema central em **Python** rodando em **Raspberry Pi 4**:
 ![ESP32-S3](https://img.shields.io/badge/ESP32--S3%20Zero-✓-orange?style=flat-square)
 ![ESP32-S3](https://img.shields.io/badge/ESP32--S3%20WROOM-✓-orange?style=flat-square)
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi%204/5-✓-red?style=flat-square)
+![KiCad](https://img.shields.io/badge/KiCad-PCB%20Aberta-314CB0?style=flat-square)
+![3D Print](https://img.shields.io/badge/Base%203D-STL-555555?style=flat-square)
 
-**Sensores**: DHT11 • DHT22 • DS18B20 • HW-072 • HD-38 • boias de nível • MLX90640 • OV2640
+**Microcontroladores**: ESP32-C6 Zero • ESP32-S3 Zero • ESP32-S3 WROOM • ESP32-CAM  
+**Sensores ambientais e ópticos**: DHT11 • DHT22 • DS18B20 • HW-072 • HD-38 • boias de nível • câmera OV2640  
+**Sensor termográfico**: MLX90640 (matriz infravermelha 24×32 px)
 
 ### 💻 Software
 
-![C++](https://img.shields.io/badge/C/C++-ESP--IDF%20v5.x-blue?style=flat-square&logo=c%2B%2B)
+![C/C++](https://img.shields.io/badge/C/C++-ESP--IDF%20v5.x-blue?style=flat-square&logo=c%2B%2B)
 ![Python](https://img.shields.io/badge/Python-3.x-blue?style=flat-square&logo=python)
-![MicroPython](https://img.shields.io/badge/MicroPython-ESP32-yellow?style=flat-square)
 ![Flask](https://img.shields.io/badge/Flask-API%20REST-black?style=flat-square&logo=flask)
 ![MQTT](https://img.shields.io/badge/MQTT/WSS-TLS-green?style=flat-square)
 ![InfluxDB](https://img.shields.io/badge/InfluxDB-Time%20Series-22ADF6?style=flat-square&logo=influxdb)
@@ -126,13 +129,13 @@ Sistema central em **Python** rodando em **Raspberry Pi 4**:
 
 ---
 
-## 📊 Escalabilidade
+## 📊 Escalabilidade (Arquitetura de Referência)
 
 <div align="center">
 
-| 🏭 Capacidade | 💻 Solução | ⚡ Performance |
+| 🏭 Capacidade Estimada | 💻 Solução | ⚡ Cenário |
 |:--------------|:-----------|:---------------|
-| **1-20 estufas** | Raspberry Pi 4 | Ideal para pequenos produtores |
+| **1-20 estufas** | Raspberry Pi 4 | Pequenos produtores e laboratório |
 | **21-50 estufas** | Raspberry Pi 5 | Médios produtores |
 | **51-1.000 estufas** | Servidor dedicado | Grande escala |
 | **1.000+ estufas** | Edge + Cloud | Arquitetura distribuída |
@@ -152,8 +155,8 @@ cd greense
 
 ### 2️⃣ Explore as Soluções
 
-- 📦 **Hardware**: Explore `client/` - cada projeto possui README específico com instruções detalhadas
-- 🖥️ **Servidor**: Consulte `server/N01_RASP4_LAB/` para documentação de instalação e configuração
+- 📦 **Hardware**: Explore [`client/`](client/) — cada projeto possui README específico com instruções detalhadas
+- 🖥️ **Servidor**: Consulte [`server/`](server/) e `server/N01_RASP4_LAB/` para documentação de instalação e configuração
 
 ### 3️⃣ Documentação
 
@@ -169,14 +172,15 @@ Cada módulo cliente possui seu próprio README com:
 
 ```
 greense/
-├── 📦 client/                          # Soluções hardware (ESP32)
+├── 📦 client/                          # Soluções de hardware e firmware (ESP-IDF / C)
 │   ├── greense/                       # Firmware comum da N01 e da N02
-│   ├── N01_Estufa_Germinar/           # 🌱 Germinação no ESP32-C6 Zero
+│   ├── N01_Estufa_Germinar/           # 🌱 Germinação no ESP32-C6 Zero (+ PCB KiCad e base 3D)
 │   ├── N02_Estufa_Maturar/            # 🌿 Maturação no ESP32-S3 Zero
-│   ├── N03_Estufa_Camera/             # 📷 Câmera visual
-│   └── N04_Estufa_Termica/            # 🌡️ Solução completa térmica e visual
+│   ├── N03_Estufa_Camera/             # 📷 Câmera visual (OV2640)
+│   └── N04_Estufa_Termica/            # 🌡️ Aquisição visual (OV2640) e termográfica (MLX90640)
 ├── 🖥️ server/                          # Sistema servidor
 │   └── N01_RASP4_LAB/                 # Backend Raspberry Pi 4
+├── 🌐 docs/                            # Página web do projeto
 └── 📄 README.md                        # Este arquivo
 ```
 
@@ -207,7 +211,7 @@ Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) par
 
 ### 🌱 Desenvolvido na Universidade de Brasília
 
-**greenSe** - Transformando a agricultura através da tecnologia IoT e inteligência artificial
+**GreenSe** - Tecnologia IoT, termografia e inteligência artificial aplicadas a cultivos protegidos
 
 [⬆️ Voltar ao topo](#topo)
 
