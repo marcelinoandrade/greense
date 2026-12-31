@@ -1,12 +1,12 @@
-# Greense Server · Núcleo de Telemetria e IA
+# greenSe Server · Núcleo de Telemetria e IA
 
-Backend executado em Raspberry Pi 4 responsável por centralizar sensores das estufas Greense, processar imagens térmicas e alimentar rotinas de análise via InfluxDB e OpenAI.
+Backend executado em Raspberry Pi 4 responsável por centralizar sensores das estufas greenSe, processar imagens térmicas e alimentar rotinas de análise via InfluxDB e OpenAI.
 
 ---
 
 ## Descrição Geral
 
-Sistema central em Python que atua como hub de telemetria e processamento para o ecossistema Greense, integrando múltiplos dispositivos IoT, armazenamento temporal e inteligência artificial para análise agronômica.
+Sistema central em Python que atua como hub de telemetria e processamento para o ecossistema greenSe, integrando múltiplos dispositivos IoT, armazenamento temporal e inteligência artificial para análise agronômica.
 
 ### Componentes Principais
 
@@ -148,7 +148,7 @@ N01_RASP4_LAB/
 
 ## Licença
 
-Este projeto faz parte do Projeto GreenSe da Universidade de Brasília.
+Este projeto faz parte do Projeto greenSe da Universidade de Brasília.
 
 **Autoria**: Prof. Marcelino Monteiro de Andrade  
 **Instituição**: Faculdade de Ciências e Tecnologias em Engenharia (FCTE) – Universidade de Brasília  

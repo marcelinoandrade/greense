@@ -21,7 +21,7 @@
 ## 📖 Sobre o Projeto
 
 
-O **GreenSe** é uma solução em desenvolvimento de **agricultura de precisão** para cultivos protegidos, integrando hardware aberto, sensores IoT, termografia e inteligência artificial. Desenvolvido para estufas e sistemas hidropônicos, visa otimizar o uso de água, nutrientes e energia por meio de monitoramento contínuo e análises técnicas automatizadas.
+O **greenSe** é uma solução em desenvolvimento de **agricultura de precisão** para cultivos protegidos, integrando hardware aberto, sensores IoT, termografia e inteligência artificial. Desenvolvido para estufas e sistemas hidropônicos, visa otimizar o uso de água, nutrientes e energia por meio de monitoramento contínuo e análises técnicas automatizadas.
 
 ### ✨ Destaques
 
@@ -213,7 +213,7 @@ Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) par
 
 ### 🌱 Desenvolvido na Universidade de Brasília
 
-**GreenSe** - Tecnologia IoT, termografia e inteligência artificial aplicadas a cultivos protegidos
+**greenSe** - Tecnologia IoT, termografia e inteligência artificial aplicadas a cultivos protegidos
 
 [⬆️ Voltar ao topo](#topo)
 
