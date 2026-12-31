@@ -1,20 +1,19 @@
-# Greense Server · Núcleo de Telemetria e IA
+# greenSe Server · Núcleo de Telemetria e IA
 
-Backend executado em Raspberry Pi 4 responsável por centralizar sensores das estufas Greense, processar imagens térmicas e alimentar rotinas de análise via InfluxDB e OpenAI.
+Backend executado em Raspberry Pi 4 responsável por centralizar sensores das estufas greenSe, processar imagens térmicas e alimentar rotinas de análise via InfluxDB e OpenAI.
 
 ---
 
 ## Descrição Geral
 
-Sistema central em Python que atua como hub de telemetria e processamento para o ecossistema Greense, integrando múltiplos dispositivos IoT, armazenamento temporal e inteligência artificial para análise agronômica.
+Sistema central em Python que atua como hub de telemetria e processamento para o ecossistema greenSe, integrando múltiplos dispositivos IoT, armazenamento temporal e inteligência artificial para análise agronômica.
 
 ### Componentes Principais
 
-- **Coleta térmica**: `server01Full.py` recebe matrizes 24×32 da câmera FLIR, persiste estatísticas no InfluxDB e mantém CSV histórico incremental
+- **Coleta térmica**: `server01Full.py` recebe matrizes 24×32 do sensor termográfico MLX90640 e mantém o CSV histórico incremental (`historico_tempo/termica_global.csv`) por meio de fila assíncrona, com colunas identificadas pelo horário de processamento do servidor com resolução de um minuto *(a função `salvar_dados_termicos_influxdb` encontra-se implementada no código, porém comentada na rota `/termica` na versão atual)*
 - **Ingestão de sensores**: dados chegam via MQTT (`estufa/germinar`, `estufa/maturar`, `estufa3/esp32`) ou inserções manuais autenticadas (`POST /insere`), consolidados na measurement `sensores`
-- **Imagens RGB**: endpoints de upload e distribuição guardam última foto de cada câmera em `fotos_recebidas/cam_*`
-  - **N08 (ESP32-P4-EYE)**: envia apenas fotos da pasta `imagens/` do SD card via POST `/upload` (não envia vídeos ou outros arquivos)
-- **Análises com IA**: `server01IA.py` consulta últimas medições, gera resumo agronômico via GPT-4o e grava laudo em `analise_ia_estufa3`
+- **Imagens RGB**: endpoints `/upload` e `/imagem` gerenciam a última imagem de cada câmera em `fotos_recebidas/cam_01` a `cam_03` conforme o cabeçalho `Host` (`camera`, `camera02`, `camera03`) *(a integração dedicada ao nó N08 / ESP32-P4-EYE depende de mapeamento específico de host na rota `/upload`)*
+- **Análises com IA**: `server01IA.py` executa um ciclo por execução — consulta as últimas medições no InfluxDB, gera o relatório agronômico (utilizando o modelo GPT-4o na implementação atual) e grava o laudo em `analise_ia_estufa3`; a periodicidade depende de agendamento externo (como `cron` ou `systemd timer`)
 - **Dashboards embutidos**: `templates/*.html` oferecem páginas estáticas servidas pelo Nginx local com gráficos e estado das estufas
 
 ---
@@ -83,7 +82,7 @@ Inicia Flask (`0.0.0.0:5000`), fila assíncrona para escrita do CSV térmico e c
 python N01_RASP4_LAB/server01IA.py
 ```
 
-Consulta InfluxDB periodicamente e gera análises agronômicas via GPT-4o.
+Executa um ciclo único de consulta ao InfluxDB, geração do relatório agronômico (utilizando o modelo GPT-4o na implementação atual) e armazenamento da resposta em `analise_ia_estufa3`. A periodicidade depende de agendamento externo, como `cron` ou `systemd timer`.
 
 ---
 
@@ -91,10 +90,10 @@ Consulta InfluxDB periodicamente e gera análises agronômicas via GPT-4o.
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
-| POST | `/termica` | Recebe JSON com `temperaturas` (768 pontos), enfileira para CSV e estatísticas |
+| POST | `/termica` | Recebe JSON com `temperaturas` (768 pontos), enfileira para CSV e retorna estatísticas |
 | POST | `/insere` | Inserção manual autenticada (`senha`), grava medições em `sensores` |
 | GET | `/imagem` | Retorna `ultima.jpg` da câmera associada ao hostname do request |
-| POST | `/upload` | Upload binário de JPGs das câmeras (`camera`, `camera02`, `camera03`, `N08`) |
+| POST | `/upload` | Upload binário de JPGs das câmeras (`camera`, `camera02`, `camera03`) |
 
 ---
 
@@ -131,7 +130,7 @@ N01_RASP4_LAB/
 - `log_cam03.log`, `log_server01IA.log`, `servidor_linha0.log` etc. ajudam a auditar ingestões e alarmes
 
 ### CSV Térmico
-- `historico_tempo/termica_global.csv` mantém cada novo frame como coluna datada (formato `dd-mm-aa HH:MM`)
+- `historico_tempo/termica_global.csv` utiliza colunas identificadas pelo horário de processamento do servidor com resolução de um minuto (formato `dd-mm-aa HH:MM`); matrizes processadas no mesmo minuto atualizam a mesma coluna na implementação atual
 
 ### Dashboards
 - Publique o conteúdo de `templates/` no Nginx ou sirva diretamente para inspeções rápidas
@@ -149,7 +148,7 @@ N01_RASP4_LAB/
 
 ## Licença
 
-Este projeto faz parte do Projeto GreenSe da Universidade de Brasília.
+Este projeto faz parte do Projeto greenSe da Universidade de Brasília.
 
 **Autoria**: Prof. Marcelino Monteiro de Andrade  
 **Instituição**: Faculdade de Ciências e Tecnologias em Engenharia (FCTE) – Universidade de Brasília  
