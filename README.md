@@ -29,7 +29,7 @@ O **GreenSe** é uma solução em desenvolvimento de **agricultura de precisão*
 
 | 🌡️ Monitoramento | 🤖 Inteligência Artificial | 📊 Análise Térmica | 🔒 Segurança |
 |:---:|:---:|:---:|:---:|
-| Tempo real 24/7 | IA Eng. GePeTo (GPT-4o) | Sensor MLX90640 | MQTT/TLS/WSS |
+| Telemetria periódica | IA Eng. GePeTo (GPT-4o) | Sensor MLX90640 | MQTT/TLS/WSS |
 | Múltiplos sensores | Relatórios automáticos | Matrizes 24×32 px | Comunicação criptografada |
 
 </div>
@@ -43,7 +43,7 @@ O **GreenSe** é uma solução em desenvolvimento de **agricultura de precisão*
 - 🧩 **Hardware aberto de bancada e campo:** placa de circuito impresso projetada em KiCad (`client/N01_Estufa_Germinar/PlacaMiniEstufa/`) e suporte mecânico para impressão 3D (`base3D.stl`) compartilhados pelos nós `N01` e `N02`.
 - 📷 **Monitoramento visual (`N03`):** captura óptica periódica com ESP32-CAM (OV2640), envio via HTTPS POST e backup em cartão SD.
 - 🌡️ **Aquisição termográfica e visual (`N04`):** leitura de matrizes térmicas 24×32 px pelo sensor termográfico **MLX90640** e captura visual (OV2640) em ESP32-S3 WROOM (N16R8), com registro incremental em CSV e scripts de visualização em Python.
-- 💾 **Backend de telemetria (`server/N01_RASP4_LAB`):** ingestão MQTT e API REST (Flask) em Raspberry Pi 4, inserção manual autenticada de pH e EC (`POST /insere`), armazenamento temporal em InfluxDB, dashboards HTML e geração de relatórios agronômicos via IA (Eng. GePeTo / GPT-4o).
+- 💾 **Backend de telemetria (`server/N01_RASP4_LAB`):** ingestão MQTT e API REST (Flask) em Raspberry Pi 4, inserção manual autenticada de pH e EC (`POST /insere`), armazenamento temporal em InfluxDB, dashboards HTML e geração de relatórios agronômicos via IA (Eng. GePeTo, utilizando GPT-4o na implementação atual).
 
 ### 🧭 Funcionalidades em Desenvolvimento / Roadmap
 - 🧪 **Sensores embarcados adicionais:** integração em hardware de medições contínuas de CO₂, pH e condutividade elétrica (EC) nos nós IoT (campos já reservados no payload MQTT).
@@ -56,7 +56,7 @@ O **GreenSe** é uma solução em desenvolvimento de **agricultura de precisão*
   <img src="gepeto.png" alt="Eng. Gepeto" width="120">
 </div>
 
-A **IA Eng. GePeTo** (baseada em GPT-4o, implementada em `server/N01_RASP4_LAB/server01IA.py`) atua como consultor agrícola virtual:
+A **IA Eng. GePeTo** (implementada em `server/N01_RASP4_LAB/server01IA.py` utilizando o modelo GPT-4o na versão atual) atua como consultor agrícola virtual:
 
 - 📝 **Relatórios automáticos** com interpretação técnica dos dados coletados no InfluxDB
 - 🧠 **Análises inteligentes** em linguagem prática e acessível
@@ -94,7 +94,7 @@ Sistema central em **Python** rodando em **Raspberry Pi 4**:
 | **server01IA.py** | 🤖 Serviço IA (Eng. GePeTo) • 📊 Consulta ao InfluxDB • 📝 Geração e gravação de laudos agronômicos |
 | **serverTermica.py** | 🌡️ Variante simplificada focada no recebimento de dados do sensor termográfico |
 
-**🛠️ Stack Tecnológico**: Python 3.x • Flask • InfluxDB • MQTT (paho-mqtt) • OpenAI GPT-4o • NumPy
+**🛠️ Stack Tecnológico**: Python 3.x • Flask • InfluxDB • MQTT (paho-mqtt) • OpenAI GPT-4o (implementação atual) • NumPy
 
 ---
 
@@ -141,6 +141,8 @@ Sistema central em **Python** rodando em **Raspberry Pi 4**:
 | **1.000+ estufas** | Edge + Cloud | Arquitetura distribuída |
 
 </div>
+
+Os intervalos apresentados constituem estimativas preliminares de dimensionamento arquitetural. A capacidade efetiva depende da frequência de aquisição, do volume de imagens, da retenção de dados e dos recursos computacionais disponíveis, devendo ser determinada mediante ensaios de carga.
 
 ---
 
